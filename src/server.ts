@@ -5,6 +5,7 @@ import userRouter from './routes/userRoutes';
 import dotenv from 'dotenv';
 import connectDB from './db';
 import corsMiddleware from './middleware/corsMiddleware';
+import path from 'path';
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ app.use(corsMiddleware);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/v1', userRouter, movieRouter);
+app.use('/static', express.static(path.join(__dirname, '../static')));
 
 app.get('/', (req: Request, res: Response) => {
     res.send('My Top War Movies API');
